@@ -33,7 +33,7 @@
             this.sfdGuardar = new System.Windows.Forms.SaveFileDialog();
             this.lblReloj = new System.Windows.Forms.Label();
             this.lblFecha = new System.Windows.Forms.Label();
-            this.tmrReloj_Tick = new System.Windows.Forms.Timer(this.components);
+            this.tmrReloj = new System.Windows.Forms.Timer(this.components);
             this.lblEjecucion = new System.Windows.Forms.Label();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.btnEncender = new System.Windows.Forms.Button();
@@ -66,6 +66,11 @@
             this.lblFecha.TabIndex = 1;
             this.lblFecha.Text = "0";
             this.lblFecha.Click += new System.EventHandler(this.label1_Click_1);
+            // 
+            // tmrReloj
+            // 
+            this.tmrReloj.Enabled = true;
+            this.tmrReloj.Tick += new System.EventHandler(this.tmrReloj_Tick_Tick);
             // 
             // lblEjecucion
             // 
@@ -117,7 +122,7 @@
         private System.Windows.Forms.SaveFileDialog sfdGuardar;
         private System.Windows.Forms.Label lblReloj;
         private System.Windows.Forms.Label lblFecha;
-        private System.Windows.Forms.Timer tmrReloj_Tick;
+        private System.Windows.Forms.Timer tmrReloj;
         private System.Windows.Forms.Label lblEjecucion;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.Button btnEncender;
