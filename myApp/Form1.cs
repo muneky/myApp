@@ -121,14 +121,29 @@ namespace myApp
             }
         }
 
-        // Eventos de respaldo para evitar conflictos con el diseñador
-        private void sfdGuardar_FileOk(object sender, System.ComponentModel.CancelEventArgs e) { }
-        private void archivoToolStripMenuItem_Click(object sender, EventArgs e) { }
-        private void tmrReloj_Tick(object sender, EventArgs e) { }
-        private void label1_Click(object sender, EventArgs e) { }
-        private void label1_Click_1(object sender, EventArgs e) { }
-        private void Form1_Load(object sender, EventArgs e) { }
-        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e) { }
+     
+        private void sfdGuardar_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+        
+        }
+        private void archivoToolStripMenuItem_Click(object sender, EventArgs e) {
+        
+        }
+        private void tmrReloj_Tick(object sender, EventArgs e) { 
+        
+        }
+        private void label1_Click(object sender, EventArgs e) {
+        
+        }
+        private void label1_Click_1(object sender, EventArgs e) { 
+        
+        }
+        private void Form1_Load(object sender, EventArgs e) {
+        
+        }
+        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e) { 
+        
+        }
     }
 }
 
