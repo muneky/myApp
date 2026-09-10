@@ -26,7 +26,7 @@ namespace myApp
             lblReloj.Text = DateTime.Now.ToLongTimeString();
             if(DateTime.Now.ToLongTimeString() == tiempo.ToLongTimeString())
             {
-                axWindowsMediaPlayer1.URL = @"C:\Users\danim\Downloads\amor.mp3";
+                axWindowsMediaPlayer1.URL = @"C:\Users\danim\Downloads\amor.mp3.mpeg";
                 axWindowsMediaPlayer1.Ctlcontrols.play();
             }
         }

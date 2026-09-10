@@ -53,6 +53,7 @@
             // 
             // tmrReloj
             // 
+            this.tmrReloj.Enabled = true;
             this.tmrReloj.Tick += new System.EventHandler(this.tmrReloj_Tick);
             // 
             // lblReloj
