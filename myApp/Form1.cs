@@ -7,10 +7,11 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.IO; 
+using System.IO;
 
 namespace myApp
 {
+    
     public partial class Form1 : Form
     {
         DateTime tiempo;
@@ -25,7 +26,8 @@ namespace myApp
             lblReloj.Text = DateTime.Now.ToLongTimeString();
             if(DateTime.Now.ToLongTimeString() == tiempo.ToLongTimeString())
             {
-                Console.Beep(1000, 200);
+                axWindowsMediaPlayer1.URL = @"C:\Users\danim\Downloads\amor.mp3";
+                axWindowsMediaPlayer1.Ctlcontrols.play();
             }
         }
 
