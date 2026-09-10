@@ -17,15 +17,19 @@ namespace myApp
             InitializeComponent();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }
 
-        private void btnproceso_Click(object sender, EventArgs e)
+        private void txtTelefono_TextChanged(object sender, EventArgs e)
         {
-            string nombre = txtNombre.Text;
-            MessageBox.Show("Mi nomre es: " + nombre);
+
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
