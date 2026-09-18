@@ -1,5 +1,5 @@
 ﻿using System;
-using System.IO; //Guarda el archivo en disco
+using System.IO; 
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,7 +14,7 @@ namespace myApp
 {
     public partial class Form1 : Form
     {
-        // Variables globales para la ruta del archivo y el temporizador
+        // Variables para la ruta del archivo y el temporizador
         private string rutaArchivo = string.Empty;
         private Timer timerAutoguardado;
 
@@ -24,10 +24,14 @@ namespace myApp
             ConfigurarAutoguardado();
         }
 
+        private void tmrReloj_Tick(object sender, EventArgs e)
+        {
+        }
+
         private void ConfigurarAutoguardado()
         {
             timerAutoguardado = new Timer();
-            timerAutoguardado.Interval = 30000; // 30 segundos (30,000 milisegundos)
+            timerAutoguardado.Interval = 30000; // 30 segundos
             timerAutoguardado.Tick += TimerAutoguardado_Tick;
         }
 
@@ -43,7 +47,7 @@ namespace myApp
                 File.WriteAllText(rutaArchivo, txtContenido.Text);
 
                 // AVISO 1: Confirmación de primer guardado y activación del autoguardado
-                MessageBox.Show("Archivo guardado con éxito. Autoguardado activado cada 30 segundos.",
+                MessageBox.Show("Archivo guardado con exito. Autoguardado activado cada 30 segundos.",
                                 "Guardado Inicial", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Inicia el temporizador de 30 segundos
@@ -58,7 +62,7 @@ namespace myApp
             {
                 File.WriteAllText(rutaArchivo, txtContenido.Text);
 
-                // AVISO 2: Confirmación de guardado manual
+                // AVISO 2: Confirma el guardado manual
                 MessageBox.Show("Archivo guardado correctamente.",
                                 "Guardar", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -70,7 +74,12 @@ namespace myApp
             }
         }
 
-        // Evento que se ejecuta automáticamente cada 30 segundos
+        private void archivoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        // Evento que se ejecuta cada 30 segundos
         private void TimerAutoguardado_Tick(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(rutaArchivo))
@@ -79,15 +88,20 @@ namespace myApp
                 {
                     File.WriteAllText(rutaArchivo, txtContenido.Text);
 
-                    // AVISO 3: Notificación emergente del autoguardado recurrente
-                    MessageBox.Show($"Autoguardado realizado con éxito a las {DateTime.Now:HH:mm:ss}",
-                                    "Autoguardado Automático", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // AVISO 3: Notificacion del autoguardado 
+                    MessageBox.Show($"Autoguardado realizado con exito a las {DateTime.Now:HH:mm:ss}",
+                                    "Autoguardado Automatico", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Error al autoguardar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
 
         private void abrirToolStripMenuItem_Click(object sender, EventArgs e)
@@ -101,6 +115,11 @@ namespace myApp
             }
         }
 
+        private void sfdGuardar_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
@@ -108,7 +127,7 @@ namespace myApp
 
         private void nuevoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Limpia el área de texto
+            // Limpia el texto
             txtContenido.Clear();
 
             // Reinicia la ruta del archivo activo
@@ -121,14 +140,19 @@ namespace myApp
             }
         }
 
-        // Eventos de respaldo para evitar conflictos con el diseñador
-        private void sfdGuardar_FileOk(object sender, System.ComponentModel.CancelEventArgs e) { }
-        private void archivoToolStripMenuItem_Click(object sender, EventArgs e) { }
-        private void tmrReloj_Tick(object sender, EventArgs e) { }
-        private void label1_Click(object sender, EventArgs e) { }
-        private void label1_Click_1(object sender, EventArgs e) { }
-        private void Form1_Load(object sender, EventArgs e) { }
-        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e) { }
+        
+        private void label1_Click(object sender, EventArgs e) 
+        {
+            
+        }
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+            
+        }
+        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e) 
+        {
+            
+        }
     }
 }
 
