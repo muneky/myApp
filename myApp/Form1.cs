@@ -1,8 +1,11 @@
-﻿using System;
+﻿using CsvHelper;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,44 +15,37 @@ namespace myApp
 {
     public partial class Form1 : Form
     {
-        List<persona> personas = new List<persona>();
+        List<Persona> registros = new List<Persona>();
         public Form1()
         {
             InitializeComponent();
-            personas.Add(new persona("Daniela Torres", "8714739512", 1));
 
         }
 
-        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void txtTelefono_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnAgregar_Click(object sender, EventArgs e)
+        private void splitContainer1_Panel1_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
         {
 
         }
 
         private void dgvInformacion_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
+            Form editar = new Form2(
+                dtg.Rows[e.RowIndex].Cells[1].Value.ToString(),
+                dtg.Rows[e.RowIndex].Cells[2].Value.ToString());
+            editar.Show();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void btnCargar_Click(object sender, EventArgs e)
         {
-            foreach (var persona in personas)
+            if (ofdCSV.ShowDialog() == DialogResult.OK)
             {
-                dgvInformacion.Rows.Add();
-                dgvInformacion[2, dgvInformacion.Rows.Count - 1].Value = persona.Numero;
-                dgvInformacion[0, dgvInformacion.Rows.Count - 1].Value = persona.Nombree;
-                dgvInformacion[1, dgvInformacion.Rows.Count - 1].Value = persona.Telefono;
-
-
+                var reader = new StreamReader(ofdCSV.FileName);
+                var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
+                registros = csv.GetRecords<Persona>().ToList();
+                foreach (var registro in registros)
+                {
+                    dgvRegistros.Rows.Add(registro.id, registro.name, registro.email);
+                }
             }
         }
     }

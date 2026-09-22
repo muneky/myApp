@@ -6,18 +6,10 @@ using System.Threading.Tasks;
 
 namespace myApp
 {
-    internal class persona
+    public class Persona
     {
-        public int Numero { get; set; }
-        public string Nombree { get; set; }
-        public string Telefono { get; set; }
-
-        public persona( string Nombree, string Telefono, int Numero) 
-        {
-            this.Numero = Numero;
-            this.Telefono = Telefono;
-            this.Nombree = Nombree;
-        }
-
+        public int id { get; set; }
+        public string name { get; set; }
+        public string email { get; set; }
     }
 }

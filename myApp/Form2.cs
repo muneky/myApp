@@ -12,9 +12,16 @@ namespace myApp
 {
     public partial class Form2 : Form
     {
-        public Form2()
+        public Form2(string nombre, string correo)
         {
             InitializeComponent();
+            txtNombre.Text = nombre;
+            txtCorreo.Text = correo;
+        }
+
+        private void btnActualizar_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
