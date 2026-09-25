@@ -16,10 +16,10 @@ namespace myApp
     public partial class Form1 : Form
     {
         List<Persona> registros = new List<Persona>();
+
         public Form1()
         {
             InitializeComponent();
-
         }
 
         private void splitContainer1_Panel1_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
@@ -29,30 +29,90 @@ namespace myApp
 
         private void dgvInformacion_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            Form2 editar = new Form2(
-                dgvRegistros.Rows[e.RowIndex].Cells[1].Value.ToString(),
-                dgvRegistros.Rows[e.RowIndex].Cells[2].Value.ToString());
-            if (editar.ShowDialog() == DialogResult.OK)
+            if (e.RowIndex < 0) return;
+
+            if (e.ColumnIndex == 3)
             {
-                string nombre = editar.ActualizaNombre;
-                string correo = editar.ActualizaCorreo;
-                dgvRegistros.Rows[e.RowIndex].Cells[1].Value = nombre;
-                dgvRegistros.Rows[e.RowIndex].Cells[2].Value = correo;
+                var confirmacion = MessageBox.Show("¿Deseas eliminar este registro?",
+                                                   "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (confirmacion == DialogResult.Yes)
+                {
+                    dgvRegistros.Rows.RemoveAt(e.RowIndex);
+                    GuardarEnDisco();
+                    lblEstado.Text = "Registro eliminado y cambios guardados en disco.";
+                }
             }
-        }
+
+            if (e.ColumnIndex == 4)
+            {
+                string nombreActual = dgvRegistros.Rows[e.RowIndex].Cells[1].Value?.ToString() ?? "";
+                string correoActual = dgvRegistros.Rows[e.RowIndex].Cells[2].Value?.ToString() ?? "";
+
+                Form2 editar = new Form2(nombreActual, correoActual);
+
+                if (editar.ShowDialog() == DialogResult.OK)
+                {
+                    dgvRegistros.Rows[e.RowIndex].Cells[1].Value = editar.ActualizaNombre;
+                    dgvRegistros.Rows[e.RowIndex].Cells[2].Value = editar.ActualizaCorreo;
+
+                    GuardarEnDisco();
+
+                    lblEstado.Text = "Registro actualizado y guardado en disco.";
+                }
+            }
+        } 
 
         private void btnCargar_Click(object sender, EventArgs e)
         {
             if (ofdCSV.ShowDialog() == DialogResult.OK)
             {
-                var reader = new StreamReader(ofdCSV.FileName);
-                var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-                registros = csv.GetRecords<Persona>().ToList();
+                dgvRegistros.Rows.Clear();
+
+                using (var reader = new StreamReader(ofdCSV.FileName))
+                using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+                {
+                    registros = csv.GetRecords<Persona>().ToList();
+                }
+
                 foreach (var registro in registros)
                 {
                     dgvRegistros.Rows.Add(registro.id, registro.name, registro.email);
                 }
+
+                lblEstado.Text = $"Archivo cargado correctamente. Total de registros: {registros.Count}";
+            }
+        } 
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void GuardarEnDisco()
+        {
+            if (string.IsNullOrEmpty(ofdCSV.FileName)) return;
+
+            registros.Clear();
+
+            foreach (DataGridViewRow fila in dgvRegistros.Rows)
+            {
+                if (!fila.IsNewRow) 
+                {
+                    Persona p = new Persona();
+                    p.id = Convert.ToInt32(fila.Cells[0].Value);
+                    p.name = fila.Cells[1].Value?.ToString();
+                    p.email = fila.Cells[2].Value?.ToString();
+
+                    registros.Add(p);
+                }
+            }
+
+            using (var writer = new StreamWriter(ofdCSV.FileName, false, Encoding.UTF8))
+            using (var csv = new CsvWriter(writer, CultureInfo.InvariantCulture))
+            {
+                csv.WriteRecords(registros);
             }
         }
-    }
-}
+    } 
+}     
