@@ -58,7 +58,7 @@ namespace myApp
 
                     GuardarEnDisco();
 
-                    lblEstado.Text = "Registro actualizado y guardado en disco.";
+                    lblEstado.Text = "Registro actualizado.";
                 }
             }
         } 
@@ -69,7 +69,7 @@ namespace myApp
             {
                 dgvRegistros.Rows.Clear();
 
-                using (var reader = new StreamReader(ofdCSV.FileName))
+                using (var reader = new StreamReader(ofdCSV.FileName, Encoding.UTF8))
                 using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
                 {
                     registros = csv.GetRecords<Persona>().ToList();
@@ -113,6 +113,18 @@ namespace myApp
             {
                 csv.WriteRecords(registros);
             }
+        }
+
+        private void guardarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(ofdCSV.FileName))
+            {
+                lblEstado.Text = "Advertencia: Primero debes cargar un archivo CSV.";
+                return;
+            }
+
+            GuardarEnDisco();
+            lblEstado.Text = "El archivo CSV se ha guardado.";
         }
     } 
 }     
