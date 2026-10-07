@@ -28,58 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnproceso = new System.Windows.Forms.Button();
-            this.txtNombre = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(137, 25);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(44, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Nombre";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
-            // 
-            // btnproceso
-            // 
-            this.btnproceso.Location = new System.Drawing.Point(128, 134);
-            this.btnproceso.Name = "btnproceso";
-            this.btnproceso.Size = new System.Drawing.Size(136, 51);
-            this.btnproceso.TabIndex = 1;
-            this.btnproceso.Text = "Enviar";
-            this.btnproceso.UseVisualStyleBackColor = true;
-            this.btnproceso.Click += new System.EventHandler(this.btnproceso_Click);
-            // 
-            // txtNombre
-            // 
-            this.txtNombre.Location = new System.Drawing.Point(128, 66);
-            this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Size = new System.Drawing.Size(100, 20);
-            this.txtNombre.TabIndex = 2;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.txtNombre);
-            this.Controls.Add(this.btnproceso);
-            this.Controls.Add(this.label1);
             this.Name = "Form1";
             this.Text = "Enviar";
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnproceso;
-        private System.Windows.Forms.TextBox txtNombre;
     }
 }
 
