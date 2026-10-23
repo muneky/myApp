@@ -10,73 +10,87 @@ namespace myApp
 {
     internal class Datos
     {
-        SqlConnection conexion;
-        string cadenaConexion = "Server=localhost;Integrated Security=false;"
-        + "User=sa;password=L12345678! ;initial catalog=Agenda;";
+        string cadenaConexion = "Server=localhost,1433;Database=Agenda;Integrated Security=false;"
+        + "User Id=sa;Password=L12345678!;TrustServerCertificate=True;";
 
         public Datos()
         {
             
         }
-        private void conexionOpen()
+        private SqlConnection conexionOpen()
         {
             try
             {
-                conexion = new SqlConnection(cadenaConexion);
+                SqlConnection conexion = new SqlConnection(cadenaConexion);
                 conexion.Open();
+                return conexion;
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error: " + ex.ToString());
+                Console.WriteLine("Error al abrir conexion: " + ex.ToString());
+                return null;
             }
         }
 
-        private void conexionClose()
+        private void conexionClose(SqlConnection conexion)
         {
-        try
-            {
-                conexion.Close();
+            try 
+            { 
+                conexion.Close(); 
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
+            catch (Exception ex) 
+            { 
+                Console.WriteLine(ex.ToString()); 
             }
         }
 
-        public bool Insertar(string nombre, string paterno, string materno,
-            string telefono, string correo)
+        public bool ejecutar(string command)
         {
             try {
-                conexionOpen();
-            string comando = "Insert Into Datos(nombre, paterno, materno, telefono, " +
-                    "correo)Values('" + nombre + "','" + paterno + 
-                    "','" + materno + "','" + telefono + "','" + correo + "')";
-                SqlCommand sqlCommand = new SqlCommand(comando, conexion);
+                SqlConnection conectar = conexionOpen();
+                SqlCommand sqlCommand = new SqlCommand(command, conectar);
                 sqlCommand.ExecuteNonQuery();
-                conexionClose();
+                conexionClose(conectar);
                 return true;
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error SQL: " + ex.ToString());
+                Console.WriteLine("Error: " + ex.ToString());
                 return false;
             }
             }
+
+        public bool ejecutar(SqlCommand command)
+        {
+            try
+            {
+                SqlConnection conectar = conexionOpen();
+                command.Connection = conectar;
+                command.ExecuteNonQuery();
+                conexionClose(conectar);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.ToString());
+                return false;
+            }
+        }
             
         public DataSet Informacion(string comando)
         {
             DataSet ds = new DataSet();
-            try 
+            try
             {
-                conexionOpen();
-                SqlDataAdapter da = new SqlDataAdapter(comando, conexion);
+                SqlConnection conecta = conexionOpen();
+                SqlDataAdapter da = new SqlDataAdapter(comando, conecta);
                 da.Fill(ds);
-                conexionClose();
+                conexionClose(conecta);
                 return ds;
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                Console.WriteLine("Error: " + ex.ToString());
+                Console.WriteLine("Error real de SQL: " + ex.ToString());
                 return null;
             }
         }

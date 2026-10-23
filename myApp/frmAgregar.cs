@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -10,39 +11,84 @@ using System.Windows.Forms;
 
 namespace myApp
 {
+    
     public partial class frmAgregar : Form
     {
-
+        bool updateMode = false;
+        int id;
         Datos datos;
         public frmAgregar()
         {
             InitializeComponent();
         }
 
+        public frmAgregar(int id, string nombre, string paterno, string materno, 
+            string telefono, string correo)
+        {
+            InitializeComponent();
+            txtNombre.Text = nombre;
+            txtPaterno.Text = paterno;
+            txtMaterno.Text = materno;
+            txtTelefono.Text = telefono;
+            txtCorreo.Text = correo;
+            btnAgregar.Text = "Actualiza";
+            updateMode = true;
+            this.id = id;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
-            if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
-            {
-                return;
-            }
-            try { 
             datos = new Datos();
-            bool f = datos.Insertar(txtNombre.Text, txtPaterno.Text,
-                txtMaterno.Text, txtTelefono.Text, txtCorreo.Text);
-            if (f)
+            if (updateMode == false)
             {
-                MessageBox.Show("Registro agregado correctamente");
-                this.Close();
+                bool f = datos.ejecutar("Insert Into Datos(nombre, paterno, materno, telefono, correo)Values" +
+                    "('" + txtNombre.Text + "','" + txtPaterno.Text + "','" + txtMaterno.Text + "','" + txtTelefono.Text
+                    + "','" + txtCorreo.Text + "')");
+                if (f)
+                {
+                    MessageBox.Show("Registros agregados correctamente");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Error al agregar el registro");
+                }
             }
+
             else
             {
-                MessageBox.Show("Error al agregar el registro");
+                //MessageBox.Show("Error al agregar el registro");
+                SqlCommand comando = new SqlCommand("Update Datos set nombre =@nombre, " +
+                     "paterno = @paterno, materno = @materno, telefono = @telefono," +
+                     " correo = @correo where id = @id");
+                comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
+                comando.Parameters.AddWithValue("@paterno", txtPaterno.Text);
+                comando.Parameters.AddWithValue("@materno", txtMaterno.Text);
+                comando.Parameters.AddWithValue("@telefono", txtTelefono.Text);
+                comando.Parameters.AddWithValue("@correo", txtCorreo.Text);
+                comando.Parameters.AddWithValue("@id", this.id);
+
+                bool f = datos.ejecutar(comando);
+                if (f)
+                {
+                    MessageBox.Show("Registro actualizado correctamente");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Error al actualizar el registro");
+                }
             }
         }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
-            }
+
+        private void frmAgregar_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
-}
+    }
+
