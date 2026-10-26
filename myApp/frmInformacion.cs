@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace myApp
 {
@@ -23,7 +24,8 @@ namespace myApp
                 ActualizaGrid();
         }
 
-        private void ActualizaGrid()
+
+private void ActualizaGrid()
         {
 
             datos = new Datos();
