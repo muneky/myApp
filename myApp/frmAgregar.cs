@@ -15,79 +15,63 @@ namespace myApp
     public partial class frmAgregar : Form
     {
         bool updateMode = false;
-        int id;
+        int idBueno;
         Datos datos;
         public frmAgregar()
         {
             InitializeComponent();
         }
 
-        public frmAgregar(int id, string nombre, string paterno, string materno, 
-            string telefono, string correo)
+        public frmAgregar(int id, string nombre, int idEstado)
         {
             InitializeComponent();
+
+            txtId.Text = id.ToString();
             txtNombre.Text = nombre;
-            txtPaterno.Text = paterno;
-            txtMaterno.Text = materno;
-            txtTelefono.Text = telefono;
-            txtCorreo.Text = correo;
-            btnAgregar.Text = "Actualiza";
+            txtIdEstado.Text = idEstado.ToString();
+
+            btnAgregar.Text = "Actualizar";
             updateMode = true;
-            this.id = id;
-        }
-        private void button1_Click(object sender, EventArgs e)
-        {
-            datos = new Datos();
-            if (updateMode == false)
-            {
-                bool f = datos.ejecutar("Insert Into Datos(nombre, paterno, materno, telefono, correo)Values" +
-                    "('" + txtNombre.Text + "','" + txtPaterno.Text + "','" + txtMaterno.Text + "','" + txtTelefono.Text
-                    + "','" + txtCorreo.Text + "')");
-                if (f)
-                {
-                    MessageBox.Show("Registros agregados correctamente");
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Error al agregar el registro");
-                }
-            }
-
-            else
-            {
-                //MessageBox.Show("Error al agregar el registro");
-                SqlCommand comando = new SqlCommand("Update Datos set nombre =@nombre, " +
-                     "paterno = @paterno, materno = @materno, telefono = @telefono," +
-                     " correo = @correo where id = @id");
-                comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
-                comando.Parameters.AddWithValue("@paterno", txtPaterno.Text);
-                comando.Parameters.AddWithValue("@materno", txtMaterno.Text);
-                comando.Parameters.AddWithValue("@telefono", txtTelefono.Text);
-                comando.Parameters.AddWithValue("@correo", txtCorreo.Text);
-                comando.Parameters.AddWithValue("@id", this.id);
-
-                bool f = datos.ejecutar(comando);
-                if (f)
-                {
-                    MessageBox.Show("Registro actualizado correctamente");
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Error al actualizar el registro");
-                }
-            }
-        }
-
-        private void frmAgregar_Load(object sender, EventArgs e)
-        {
-
+            this.idBueno = id; 
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            datos = new Datos();
+
+            if (string.IsNullOrWhiteSpace(txtId.Text) || string.IsNullOrWhiteSpace(txtNombre.Text) || string.IsNullOrWhiteSpace(txtIdEstado.Text))
+            {
+                MessageBox.Show("Primero llena todos los campos.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (updateMode == true)
+            {
+                // ACTUALIZAR MUNICIPIO EXISTENTE en la tabla 'municipios'
+                SqlCommand comando = new SqlCommand("UPDATE municipios SET id = @idNuevo, nombre = @nombre, " +
+                    "idestado = @idestado WHERE id = @idBueno");
+                comando.Parameters.AddWithValue("@idNuevo", Convert.ToInt32(txtId.Text));
+                comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
+                comando.Parameters.AddWithValue("@idestado", Convert.ToInt32(txtIdEstado.Text));
+                comando.Parameters.AddWithValue("@idBueno", this.idBueno);
+
+                bool f = datos.ejecutar(comando);
+
+                if (f)
+                {
+                    MessageBox.Show("Municipio actualizado correctamente");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Error al actualizar el municipio");
+                }
+            }
         }
     }
     }
