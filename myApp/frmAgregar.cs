@@ -15,24 +15,25 @@ namespace myApp
     public partial class frmAgregar : Form
     {
         bool updateMode = false;
-        int idBueno;
+        int id;
         Datos datos;
         public frmAgregar()
         {
             InitializeComponent();
         }
 
-        public frmAgregar(int id, string nombre, int idEstado)
+        public frmAgregar(int id, string nombre, string paterno, string materno,
+            string telefono, string correo)
         {
             InitializeComponent();
-
-            txtId.Text = id.ToString();
             txtNombre.Text = nombre;
-            txtIdEstado.Text = idEstado.ToString();
-
-            btnAgregar.Text = "Actualizar";
+            txtPaterno.Text = paterno;
+            txtMaterno.Text = materno;
+            txtTelefono.Text = telefono;
+            txtCorreo.Text = correo;
+            btnAgregar.Text = "Actualiza";
             updateMode = true;
-            this.idBueno = id; 
+            this.id = id;
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)
@@ -43,33 +44,41 @@ namespace myApp
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             datos = new Datos();
-
-            if (string.IsNullOrWhiteSpace(txtId.Text) || string.IsNullOrWhiteSpace(txtNombre.Text) || string.IsNullOrWhiteSpace(txtIdEstado.Text))
+            if (updateMode == false)
             {
-                MessageBox.Show("Primero llena todos los campos.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (updateMode == true)
-            {
-                // ACTUALIZAR MUNICIPIO EXISTENTE en la tabla 'municipios'
-                SqlCommand comando = new SqlCommand("UPDATE municipios SET id = @idNuevo, nombre = @nombre, " +
-                    "idestado = @idestado WHERE id = @idBueno");
-                comando.Parameters.AddWithValue("@idNuevo", Convert.ToInt32(txtId.Text));
-                comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
-                comando.Parameters.AddWithValue("@idestado", Convert.ToInt32(txtIdEstado.Text));
-                comando.Parameters.AddWithValue("@idBueno", this.idBueno);
-
-                bool f = datos.ejecutar(comando);
-
+                bool f = datos.ejecutar("Insert Into Datos(nombre, paterno, materno, telefono, correo)Values(" +
+                    "'" + txtNombre.Text + "','" + txtPaterno.Text + "','" + txtMaterno.Text + "','" + txtTelefono.Text + "','" + txtCorreo.Text + "')");
                 if (f)
                 {
-                    MessageBox.Show("Municipio actualizado correctamente");
+                    MessageBox.Show("Registros agregados correctamente");
                     this.Close();
                 }
                 else
                 {
-                    MessageBox.Show("Error al actualizar el municipio");
+                    MessageBox.Show("Error al agregar el registro");
+                }
+            }
+            else
+            {
+                SqlCommand comando = new SqlCommand("UPDATE Datos set nombre = @nombre, " +
+                     "paterno = @paterno, materno = @materno, telefono = @telefono, " +
+                     "correo = @correo where id = @id");
+                comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
+                comando.Parameters.AddWithValue("@paterno", txtPaterno.Text);
+                comando.Parameters.AddWithValue("@materno", txtMaterno.Text);
+                comando.Parameters.AddWithValue("@telefono", txtTelefono.Text);
+                comando.Parameters.AddWithValue("@correo", txtCorreo.Text);
+                comando.Parameters.AddWithValue("@id", this.id);
+
+                bool f = datos.ejecutar(comando);
+                if (f)
+                {
+                    MessageBox.Show("Registro actualizado correctamente");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Error al actualizar el registro");
                 }
             }
         }
