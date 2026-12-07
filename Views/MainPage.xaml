@@ -1,61 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:MiPrimeraApp.ViewModels"
              x:Class="MiPrimeraApp.Views.MainPage"
-             x:DataType="vm:MainViewModel"
-             Title="Calculadora"
-             BackgroundColor="#FFF0F5">
+             Title="Mi Primera App">
 
-    <Grid Padding="16" RowSpacing="12" RowDefinitions="*,Auto">
-        <VerticalStackLayout Grid.Row="0" VerticalOptions="End" HorizontalOptions="End" Spacing="4">
-            <Label Text="{Binding Expression}" FontSize="20" TextColor="#9E5A75" HorizontalTextAlignment="End" />
-            <Label Text="{Binding Display}" FontSize="56" TextColor="#3A0D22" HorizontalTextAlignment="End"
-                   LineBreakMode="TailTruncation" MaxLines="1" />
-        </VerticalStackLayout>
-
-        <Grid Grid.Row="1" RowSpacing="8" ColumnSpacing="8"
-              RowDefinitions="72,72,72,72,72" ColumnDefinitions="*,*,*,*">
-            <Button Grid.Row="0" Grid.Column="0" Text="C" Command="{Binding ClearCommand}"
-                    BackgroundColor="#F8BBD0" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="1" Text="⌫" Command="{Binding BackspaceCommand}"
-                    BackgroundColor="#F8BBD0" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="2" Text="%" Command="{Binding PercentCommand}"
-                    BackgroundColor="#F8BBD0" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="3" Text="÷" Command="{Binding OperatorCommand}" CommandParameter="÷"
-                    BackgroundColor="#E91E63" TextColor="White" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="0" Text="7" Command="{Binding DigitCommand}" CommandParameter="7"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="1" Text="8" Command="{Binding DigitCommand}" CommandParameter="8"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="2" Text="9" Command="{Binding DigitCommand}" CommandParameter="9"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="3" Text="×" Command="{Binding OperatorCommand}" CommandParameter="×"
-                    BackgroundColor="#E91E63" TextColor="White" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="0" Text="4" Command="{Binding DigitCommand}" CommandParameter="4"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="1" Text="5" Command="{Binding DigitCommand}" CommandParameter="5"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="2" Text="6" Command="{Binding DigitCommand}" CommandParameter="6"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="3" Text="-" Command="{Binding OperatorCommand}" CommandParameter="-"
-                    BackgroundColor="#E91E63" TextColor="White" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="0" Text="1" Command="{Binding DigitCommand}" CommandParameter="1"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="1" Text="2" Command="{Binding DigitCommand}" CommandParameter="2"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="2" Text="3" Command="{Binding DigitCommand}" CommandParameter="3"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="3" Text="+" Command="{Binding OperatorCommand}" CommandParameter="+"
-                    BackgroundColor="#E91E63" TextColor="White" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="0" Text="±" Command="{Binding ToggleSignCommand}"
-                    BackgroundColor="#F8BBD0" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="1" Text="0" Command="{Binding DigitCommand}" CommandParameter="0"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="2" Text="." Command="{Binding DecimalCommand}"
-                    BackgroundColor="#FFD6E7" TextColor="#3A0D22" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="3" Text="=" Command="{Binding EqualsCommand}"
-                    BackgroundColor="#E91E63" TextColor="White" FontSize="26" CornerRadius="12" />
-        </Grid>
-    </Grid>
+    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+        <Label x:Name="lblTitulo"
+               Text="App Saludo"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+        <Entry x:Name="txtNombre"
+               Placeholder="Escribe tu nombre"
+               FontSize="18" />
+        <Button x:Name="btnSaludar"
+                Text="Saludar"
+                Clicked="OnSaludarClicked"
+                FontSize="18" />
+        <Label x:Name="lblResultado"
+               Text=""
+               FontSize="20"
+               HorizontalOptions="Center" />
+    </VerticalStackLayout>
 </ContentPage>
